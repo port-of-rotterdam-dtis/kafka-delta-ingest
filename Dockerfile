@@ -1,4 +1,4 @@
-FROM rust:1.86 AS builder
+FROM rust:1.91 AS builder
 
 RUN mkdir /build
 WORKDIR /build
@@ -15,9 +15,9 @@ RUN --mount=type=cache,target=/usr/local/cargo/registry,id=kdi-cargo-registry \
 
 FROM debian:12
 
-RUN apt-get update && apt-get -y install \
-    ca-certificates \
-  && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get upgrade -y \
+    && apt-get install -y ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /build
 
